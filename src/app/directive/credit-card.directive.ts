@@ -12,12 +12,16 @@ export class CreditCardDirective {
 
     let value = this.el.nativeElement.value;
 
+    // Remove alphabets and special characters
     value = value.replace(/\D/g, '');
 
+    // Maximum 16 digits
     value = value.substring(0, 16);
 
+    // Format into groups of 4 digits
     value = value.match(/.{1,4}/g)?.join(' ') || '';
 
+    // Update input value
     this.el.nativeElement.value = value;
   }
 }

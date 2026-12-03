@@ -1,19 +1,50 @@
-<div class="container mt-4">
-  <div class="row">
-    <div class="col-md-4 offset-md-4">
-      <div class="card">
-        <div class="card-header">
-          <h3 class="text-center bg-primary text-white">Credit Card Directive</h3>
-        </div>
-        <div class="card-body">
-          <label>Credit Card Number</label>
-
-  <input
-    type="text"
-    class="form-control"
-    appCreditCard
-    placeholder="Enter 16 digit card number"
-  />
+<div class="conatiner-mt-5">
+<div class="row">
+  <div class="col-md-4 offset-md-4">
+    <div class="card mt-5">
+      <div class="card-header text-center bg-primary text-white">       
+         <h4>Credit Card Details</h4>
 </div>
-  </div>
-  </div>
+      <div class="card-body">
+
+  <form #cardForm="ngForm" (ngSubmit)="onSubmit(cardForm)">
+
+    <div>
+      <label>Name</label>
+
+      <input
+      class="form-control"
+        type="text"
+        name="name"
+        ngModel
+        placeholder="Enter your name"
+        required
+      />
+    </div>
+
+    <br>
+
+    <div>
+      <label>Credit Card Number</label>
+
+      <input
+      class="form-control"
+        type="text"
+        name="cardNumber"
+        ngModel
+        appCreditCard
+        placeholder="Enter 16 digit card number"
+        required
+      />
+    </div>
+
+    <br>
+    <div class="card-footer text-center">
+
+    <button  class="btn btn-primary" type="submit" [disabled]="cardForm.invalid">
+      Submit
+    </button>
+</div>
+  </form>
+</div>
+</div>
